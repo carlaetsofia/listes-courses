@@ -1,58 +1,223 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Vide placards</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-body{font-family:Arial,sans-serif;background:#f0f4f8;max-width:600px;margin:50px auto;padding:0 20px}
-h1,h2,h3{color:#2d3748}
-textarea{width:100%;padding:10px;font-size:16px;border:none;border-radius:5px;height:120px;box-sizing:border-box}
-.btn{display:block;width:100%;padding:12px;background:#48bb78;color:white;border:none;border-radius:5px;font-size:16px;cursor:pointer;margin-top:10px}
-.btn-blue{background:#4299e1}
-.btn-orange{background:#ed8936}
-.recette{background:white;border-radius:10px;padding:20px;margin-top:20px}
-.etape{margin:8px 0;padding:10px;background:#f0f4f8;border-radius:5px}
-.ing{display:flex;align-items:center;margin:8px 0;padding:8px;background:#f7fafc;border-radius:5px}
-.ing input{margin-right:10px;width:18px;height:18px}
-select{width:100%;padding:10px;margin-top:10px;border:none;border-radius:5px;font-size:16px;background:white}
-.retour{display:block;text-align:center;margin-top:20px;color:#4299e1;text-decoration:none}
-</style>
+    <title>Vide placards - MyFamilyList</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#48bb78">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MyFamilyList">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2336106143367260" crossorigin="anonymous"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: #f0f4f8; min-height: 100vh; padding: 20px; }
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .header h1 { font-size: 22px; }
+        .header p { font-size: 14px; opacity: 0.9; margin-top: 5px; }
+        .container { max-width: 550px; margin: 0 auto; }
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            height: 100px;
+            resize: vertical;
+            outline: none;
+            font-family: Arial, sans-serif;
+        }
+        textarea:focus { border-color: #667eea; }
+        .btn-ia {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 15px;
+            color: #667eea;
+            font-size: 15px;
+        }
+        .recette-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .recette-nom {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        .recette-desc {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        .section-titre {
+            font-size: 16px;
+            font-weight: bold;
+            color: #4a5568;
+            margin: 15px 0 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .ingredient-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            margin: 6px 0;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+        .ingredient-item input[type=checkbox] {
+            width: 20px;
+            height: 20px;
+            accent-color: #667eea;
+        }
+        .ingredient-item label { font-size: 15px; color: #2d3748; flex: 1; }
+        .liste-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            margin: 10px 0;
+            background: white;
+            outline: none;
+        }
+        .etape-item {
+            padding: 10px 12px;
+            margin: 6px 0;
+            background: #f7fafc;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #4a5568;
+            line-height: 1.5;
+            border-left: 3px solid #667eea;
+        }
+        .btn-liste {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        .btn-sauvegarder {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .retour { display: block; text-align: center; margin-top: 20px; color: #4299e1; text-decoration: none; font-size: 14px; }
+    </style>
 </head>
 <body>
-<h1>Vide placards</h1>
-<p style="text-align:center;color:#888">Tapez les ingredients que vous avez !</p>
-<form method="POST">
-<textarea name="ingredients" placeholder="Ex: pates, tomates, oeufs..." required>{{ ingredients or '' }}</textarea>
-<button class="btn" type="submit">Trouver une recette</button>
-</form>
-{% if recette_json %}
-<div class="recette">
-<h2>{{ recette_json.nom }}</h2>
-<p><em>{{ recette_json.description }}</em></p>
-<h3>Ingredients</h3>
-<form method="POST" action="/vide-placards/vers-liste">
-<input type="hidden" name="nom_recette" value="{{ recette_json.nom }}">
-{% for ing in recette_json.ingredients %}
-<div class="ing"><input type="checkbox" name="ingredients_selectionnes" value="{{ ing }}"><label>{{ ing }}</label></div>
-{% endfor %}
-<select name="type_liste">
-<option value="personnelle">Ma liste personnelle</option>
-<option value="commune">Liste commune</option>
-</select>
-<button class="btn btn-orange" type="submit">Ajouter a la liste</button>
-</form>
-<h3>Etapes</h3>
-{% for etape in recette_json.etapes %}
-<div class="etape">{{ loop.index }}. {{ etape }}</div>
-{% endfor %}
-<form method="POST" action="/vide-placards/sauvegarder">
-<input type="hidden" name="nom_recette" value="{{ recette_json.nom }}">
-<input type="hidden" name="ingredients_recette" value="{{ recette_json.ingredients | join('|||') }}">
-<button class="btn btn-blue" type="submit" style="margin-top:15px">Sauvegarder</button>
-</form>
-</div>
-{% endif %}
-{% if recette %}<div class="recette"><p>{{ recette }}</p></div>{% endif %}
-<a href="/" class="retour">Retour a l accueil</a>
+    <div class="header">
+        <h1>🧹✨ Vide placards</h1>
+        <p>L IA vous suggere une recette avec vos ingredients !</p>
+    </div>
+
+    <div class="container">
+        <div class="form-card">
+            <form method="POST">
+                <textarea name="ingredients" placeholder="Ex: pates, tomates, oeufs, fromage, oignons..." required>{{ ingredients or '' }}</textarea>
+                <button class="btn-ia" type="submit" onclick="document.getElementById('loading').style.display='block';">🤖 Trouver une recette</button>
+                <div id="loading" class="loading">⏳ L IA prepare votre recette, veuillez patienter...</div>
+            </form>
+        </div>
+
+        {% if recette_json %}
+        <div class="recette-card">
+            <div class="recette-nom">🍽️ {{ recette_json.nom }}</div>
+            <div class="recette-desc">{{ recette_json.description }}</div>
+
+            <div class="section-titre">📝 Ingredients</div>
+            <form method="POST" action="/vide-placards/vers-liste">
+                <input type="hidden" name="nom_recette" value="{{ recette_json.nom }}">
+                {% for ing in recette_json.ingredients %}
+                <div class="ingredient-item">
+                    <input type="checkbox" name="ingredients_selectionnes" value="{{ ing }}" id="ing-{{ loop.index }}">
+                    <label for="ing-{{ loop.index }}">{{ ing }}</label>
+                </div>
+                {% endfor %}
+                <select class="liste-select" name="type_liste">
+                    <option value="personnelle">🔒 Ma liste personnelle</option>
+                    <option value="commune">👨‍👩‍👧‍👦 Liste commune</option>
+                </select>
+                <button class="btn-liste" type="submit">🛒 Ajouter la selection a la liste</button>
+            </form>
+
+            <div class="section-titre">👨‍🍳 Etapes de preparation</div>
+            {% for etape in recette_json.etapes %}
+            <div class="etape-item">{{ loop.index }}. {{ etape }}</div>
+            {% endfor %}
+
+            <form method="POST" action="/vide-placards/sauvegarder">
+                <input type="hidden" name="nom_recette" value="{{ recette_json.nom }}">
+                <input type="hidden" name="ingredients_recette" value="{{ recette_json.ingredients | join('|||') }}">
+                <button class="btn-sauvegarder" type="submit">💾 Sauvegarder cette recette</button>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if recette %}
+        <div class="recette-card">
+            <p>{{ recette }}</p>
+        </div>
+        {% endif %}
+
+        <a href="/" class="retour">← Retour a l accueil</a>
+    </div>
+
+    <div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
+    <script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'fr',
+            includedLanguages: 'en,es,pt,de,it,fr',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
