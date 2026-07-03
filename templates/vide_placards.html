@@ -10,31 +10,4 @@
         .btn { display: block; width: 100%; padding: 12px; background-color: #48bb78; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 10px; }
         .recette { background: white; border-radius: 10px; padding: 20px; margin-top: 20px; }
         .recette h2 { color: #2d3748; }
-        .recette p { color: #555; line-height: 1.6; }
-        .retour { display: block; text-align: center; margin-top: 20px; color: #4299e1; text-decoration: none; }
-    </style>
-</head>
-<body>
-    <h1>🧹 Vide placards</h1>
-    <p style="text-align:center; color:#888;">Tapez les ingrédients que vous avez et l'IA vous suggère une recette !</p>
-    <form method="POST">
-        <textarea name="ingredients" placeholder="Ex: pâtes, tomates, oeufs, fromage, oignons..." required>{{ ingredients or '' }}</textarea>
-        <button class="btn" type="submit" onclick="document.getElementById('loading').style.display='block';">🤖 Trouver une recette</button>
-        <div id="loading" style="display:none; text-align:center; margin-top:15px; color:#48bb78;">
-            ⏳ L'IA prépare votre recette, veuillez patienter...
-        </div>
-    </form>
-    {% if recette %}
-    <div class="recette">
-        <h2>🍽️ Votre recette :</h2>
-        <p>{{ recette | safe }}</p>
-        <form method="POST" action="/vide-placards/sauvegarder">
-            <input type="hidden" name="recette" value="{{ recette }}">
-            <input type="hidden" name="ingredients" value="{{ ingredients }}">
-            <button class="btn" style="background-color:#4299e1; margin-top:15px;">💾 Sauvegarder cette recette</button>
-        </form>
-    </div>
-    {% endif %}
-    <a href="/" class="retour">← Retour à l'accueil</a>
-</body>
-</html>
+        .etape { margin: 8px 0; padding:

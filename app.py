@@ -625,6 +625,7 @@ def vide_placards():
     if "utilisateur_id" not in session:
         return redirect("/connexion")
     recette = None
+    recette_json = None
     ingredients = None
     if request.method == "POST":
         ingredients = request.form.get("ingredients")
@@ -633,41 +634,31 @@ def vide_placards():
             data = {
                 "contents": [{
                     "parts": [{
-                        "text": f"Je suis une application de courses familiale. Propose-moi UNE recette simple et délicieuse avec ces ingrédients: {ingredients}. Donne le nom de la recette, les ingrédients nécessaires et les étapes de préparation. Réponds en français."
+                        "text": f"""Je suis une application de courses familiale. Propose-moi UNE recette simple avec ces ingrédients: {ingredients}. 
+Réponds EXACTEMENT dans ce format JSON:
+{{
+"nom": "Nom de la recette",
+"description": "Courte description",
+"ingredients": ["ingredient 1 avec quantite", "ingredient 2 avec quantite"],
+"etapes": ["Etape 1", "Etape 2", "Etape 3"]
+}}
+Réponds UNIQUEMENT avec le JSON, sans texte avant ou après."""
                     }]
                 }]
             }
             response = requests.post(url, json=data)
             result = response.json()
             if "candidates" in result:
-                recette = result["candidates"][0]["content"]["parts"][0]["text"]
-                recette = markdown.markdown(recette)
-                recette = recette.replace("**", "<strong>").replace("**", "</strong>")
-                recette = recette.replace("### ", "<h3>").replace("## ", "<h2>")
-                recette = recette.replace("* ", "• ")
-                recette = recette.replace("# ", "<h2>")
+                texte = result["candidates"][0]["content"]["parts"][0]["text"]
+                texte = texte.strip().replace("```json", "").replace("```", "").strip()
+                import json
+                recette_json = json.loads(texte)
             else:
                 recette = f"Réponse API: {str(result)}"
         except Exception as e:
             recette = f"Erreur: {str(e)}"
-    return render_template("vide_placards.html", recette=recette, ingredients=ingredients)
+    return render_template("vide_placards.html", recette=recette, recette_json=recette_json, ingredients=ingredients)
 
-
-@app.route("/vide-placards/sauvegarder", methods=["POST"])
-def sauvegarder_recette_ia():
-    if "utilisateur_id" not in session:
-        return redirect("/connexion")
-    recette_texte = request.form.get("recette")
-    ingredients = request.form.get("ingredients")
-    nom = f"Recette IA - {ingredients[:30]}..."
-    conn = get_db()
-    cur = conn.cursor()
-    cur.execute("INSERT INTO recettes (nom, utilisateur_id) VALUES (%s, %s) RETURNING id", (nom, session["utilisateur_id"]))
-    recette_id = cur.fetchone()["id"]
-    conn.commit()
-    cur.close()
-    conn.close()
-    return redirect(f"/recettes/{recette_id}")
 
 if __name__ == "__main__":
     app.run(debug=True)
