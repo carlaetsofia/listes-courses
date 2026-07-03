@@ -1,55 +1,127 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Accueil</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f0f4f8; max-width: 500px; margin: 100px auto; text-align: center; }
-        h1 { color: #2d3748; }
-        .btn { display: inline-block; padding: 15px 30px; margin: 10px; border-radius: 5px; font-size: 16px; cursor: pointer; text-decoration: none; color: white; }
-        .btn-perso { background-color: #48bb78; }
-        .btn-commune { background-color: #4299e1; }
-        .btn-recettes { background-color: #ed8936; }
-        .btn-planning { background-color: #9f7aea; }
-        .btn-messages { background-color: #f6ad55; }
-        .btn-foyer { background-color: #e53e3e; }
-        .btn-ia { background-color: #e53e3e; }
-        .deconnexion { color: #fc8181; margin-top: 30px; display: block; }
-    </style>
+    <title>MyFamilyList</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/static/manifest.json">
-<meta name="theme-color" content="#48bb78">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="MyFamilyList">
-<link rel="apple-touch-icon" href="/static/icon-192.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-     crossorigin="anonymous"></script>
+    <meta name="theme-color" content="#48bb78">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MyFamilyList">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2336106143367260" crossorigin="anonymous"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: #f0f4f8; min-height: 100vh; padding: 20px; }
+        .header {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            color: white;
+        }
+        .header .logo { font-size: 40px; margin-bottom: 5px; }
+        .header h1 { font-size: 22px; font-weight: bold; }
+        .header p { font-size: 14px; opacity: 0.9; margin-top: 5px; }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #2d3748;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+        .card .icon { font-size: 32px; }
+        .card .label { font-size: 13px; font-weight: bold; color: #4a5568; }
+        .card.perso { border-top: 4px solid #48bb78; }
+        .card.commune { border-top: 4px solid #4299e1; }
+        .card.recettes { border-top: 4px solid #ed8936; }
+        .card.planning { border-top: 4px solid #9f7aea; }
+        .card.messages { border-top: 4px solid #f6ad55; }
+        .card.foyer { border-top: 4px solid #e53e3e; }
+        .card.ia { border-top: 4px solid #667eea; }
+        .card.ia .icon { background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .deconnexion {
+            color: #e53e3e;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .confidentialite { color: #aaa; font-size: 12px; display: block; margin-top: 10px; text-decoration: none; }
+    </style>
 </head>
 <body>
-    <h1>👋 Bonjour {{ pseudo }} !</h1>
-    <p>Quelle liste souhaitez-vous consulter ?</p>
-    
-    <a href="/liste/personnelle" class="btn btn-perso">🔒 Ma liste personnelle</a>
-    <a href="/liste/commune" class="btn btn-commune">👨‍👩‍👧‍👦 Liste commune</a>
-    <a href="/recettes" class="btn btn-recettes">🍽️ Mes recettes</a>
-    <a href="/planning" class="btn btn-planning">📅 Planning de la semaine</a>
-    <a href="/messages" class="btn btn-messages">💬 Messages du foyer</a>
-    <a href="/foyer" class="btn btn-foyer">🏠 Mon foyer</a>
-    <a href="/vide-placards" class="btn btn-ia">🧹 Vide placards</a>
-    <a href="/deconnexion" class="deconnexion">Se déconnecter</a>
-<div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
-<script type="text/javascript">
-function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-        pageLanguage: 'fr',
-        includedLanguages: 'en,es,pt,de,it,fr',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-    }, 'google_translate_element');
-}
-</script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-<div style="text-align:center; margin-top:20px;">
-    <a href="/confidentialite" style="color:#888; font-size:12px;">Politique de confidentialité</a>
-</div>
+    <div class="header">
+        <div class="logo">🍓</div>
+        <h1>Bonjour {{ pseudo }} !</h1>
+        <p>Que souhaitez-vous faire aujourd'hui ?</p>
+    </div>
+    <div class="grid">
+        <a href="/liste/personnelle" class="card perso">
+            <span class="icon">🔒</span>
+            <span class="label">Ma liste personnelle</span>
+        </a>
+        <a href="/liste/commune" class="card commune">
+            <span class="icon">👨‍👩‍👧‍👦</span>
+            <span class="label">Liste commune</span>
+        </a>
+        <a href="/recettes" class="card recettes">
+            <span class="icon">🍽️</span>
+            <span class="label">Mes recettes</span>
+        </a>
+        <a href="/planning" class="card planning">
+            <span class="icon">📅</span>
+            <span class="label">Planning semaine</span>
+        </a>
+        <a href="/messages" class="card messages">
+            <span class="icon">💬</span>
+            <span class="label">Messages du foyer</span>
+        </a>
+        <a href="/foyer" class="card foyer">
+            <span class="icon">🏠</span>
+            <span class="label">Mon foyer</span>
+        </a>
+        <a href="/vide-placards" class="card ia" style="grid-column: span 2;">
+            <span class="icon">🧹✨</span>
+            <span class="label">Vide placards IA</span>
+        </a>
+    </div>
+    <div class="footer">
+        <a href="/deconnexion" class="deconnexion">Se deconnecter</a>
+        <a href="/confidentialite" class="confidentialite">Politique de confidentialite</a>
+    </div>
+    <div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
+    <script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'fr',
+            includedLanguages: 'en,es,pt,de,it,fr',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
