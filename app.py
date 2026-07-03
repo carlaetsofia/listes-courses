@@ -256,7 +256,7 @@ def historique(type_liste):
         return redirect("/connexion")
     conn = get_db()
     cur = conn.cursor()
-    cur.execute("SELECT DISTINCT article, categorie, quantite FROM historique WHERE utilisateur_id=%s AND type_liste=%s ORDER BY MAX(date) DESC LIMIT 50", (session["utilisateur_id"], type_liste))
+    cur.execute("SELECT article, categorie, quantite FROM historique WHERE utilisateur_id=%s AND type_liste=%s GROUP BY article, categorie, quantite ORDER BY MAX(date) DESC LIMIT 50", (session["utilisateur_id"], type_liste))
     articles = cur.fetchall()
     cur.close()
     conn.close()
