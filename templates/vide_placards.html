@@ -19,7 +19,7 @@
     <p style="text-align:center; color:#888;">Tapez les ingrédients que vous avez et l'IA vous suggère une recette !</p>
     <form method="POST">
         <textarea name="ingredients" placeholder="Ex: pâtes, tomates, oeufs, fromage, oignons..." required>{{ ingredients or '' }}</textarea>
-        <button class="btn" type="submit" id="btn-submit" onclick="document.getElementById('loading').style.display='block'; this.disabled=true;">🤖 Trouver une recette</button>
+        <button class="btn" type="submit" onclick="document.getElementById('loading').style.display='block';">🤖 Trouver une recette</button>
         <div id="loading" style="display:none; text-align:center; margin-top:15px; color:#48bb78;">
             ⏳ L'IA prépare votre recette, veuillez patienter...
         </div>
