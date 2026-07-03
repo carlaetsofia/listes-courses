@@ -19,12 +19,20 @@
     <p style="text-align:center; color:#888;">Tapez les ingrédients que vous avez et l'IA vous suggère une recette !</p>
     <form method="POST">
         <textarea name="ingredients" placeholder="Ex: pâtes, tomates, oeufs, fromage, oignons..." required>{{ ingredients or '' }}</textarea>
-        <button class="btn" type="submit">🤖 Trouver une recette</button>
+        <button class="btn" type="submit" id="btn-submit" onclick="document.getElementById('loading').style.display='block'; this.disabled=true;">🤖 Trouver une recette</button>
+        <div id="loading" style="display:none; text-align:center; margin-top:15px; color:#48bb78;">
+            ⏳ L'IA prépare votre recette, veuillez patienter...
+        </div>
     </form>
     {% if recette %}
     <div class="recette">
         <h2>🍽️ Votre recette :</h2>
         <p>{{ recette | safe }}</p>
+        <form method="POST" action="/vide-placards/sauvegarder">
+            <input type="hidden" name="recette" value="{{ recette }}">
+            <input type="hidden" name="ingredients" value="{{ ingredients }}">
+            <button class="btn" style="background-color:#4299e1; margin-top:15px;">💾 Sauvegarder cette recette</button>
+        </form>
     </div>
     {% endif %}
     <a href="/" class="retour">← Retour à l'accueil</a>
