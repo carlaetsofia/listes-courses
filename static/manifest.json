@@ -4,7 +4,7 @@
     "description": "La liste de courses familiale",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#f0f4f8",
+    "background_color": "#48bb78",
     "theme_color": "#48bb78",
     "icons": [
         {
