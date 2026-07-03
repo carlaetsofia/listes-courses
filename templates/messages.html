@@ -1,60 +1,146 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Messages</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f0f4f8; max-width: 500px; margin: 50px auto; }
-        h1 { color: #2d3748; text-align: center; }
-        .message { background: white; padding: 12px 15px; margin: 8px 0; border-radius: 10px; }
-        .message.moi { background: #48bb78; color: white; margin-left: 50px; }
-        .message.autre { background: white; margin-right: 50px; }
-        .pseudo { font-weight: bold; font-size: 13px; margin-bottom: 4px; }
-        .moi .pseudo { color: rgba(255,255,255,0.8); }
-        .autre .pseudo { color: #4299e1; }
-        .date { font-size: 11px; color: #888; margin-top: 4px; }
-        .moi .date { color: rgba(255,255,255,0.7); }
-        .form-message { display: flex; gap: 10px; margin-top: 20px; }
-        input[type="text"] { flex: 1; padding: 10px; border: none; border-radius: 5px; font-size: 16px; }
-        .btn-envoyer { padding: 10px 20px; background-color: #48bb78; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
-        .retour { display: block; text-align: center; margin-top: 20px; color: #4299e1; text-decoration: none; }
-    </style>
+    <title>Messages - MyFamilyList</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/static/manifest.json">
-<meta name="theme-color" content="#48bb78">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="MyFamilyList">
-<link rel="apple-touch-icon" href="/static/icon-192.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-     crossorigin="anonymous"></script>
+    <meta name="theme-color" content="#48bb78">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MyFamilyList">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2336106143367260" crossorigin="anonymous"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: #f0f4f8; min-height: 100vh; display: flex; flex-direction: column; }
+        .header {
+            background: linear-gradient(135deg, #f6ad55, #ed8936);
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        .header h1 { font-size: 20px; }
+        .messages-container {
+            flex: 1;
+            padding: 15px;
+            max-width: 550px;
+            width: 100%;
+            margin: 0 auto;
+            overflow-y: auto;
+        }
+        .message {
+            max-width: 80%;
+            margin: 8px 0;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+        .message.moi {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+        .message.autre {
+            background: white;
+            color: #2d3748;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .pseudo {
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        .moi .pseudo { color: rgba(255,255,255,0.8); }
+        .autre .pseudo { color: #f6ad55; }
+        .date {
+            font-size: 10px;
+            margin-top: 4px;
+            opacity: 0.7;
+        }
+        .form-container {
+            background: white;
+            padding: 12px 15px;
+            border-top: 1px solid #e2e8f0;
+            max-width: 550px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .form-message { display: flex; gap: 8px; }
+        .form-message input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            font-size: 15px;
+            outline: none;
+        }
+        .form-message input:focus { border-color: #f6ad55; }
+        .btn-envoyer {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #f6ad55, #ed8936);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        .retour {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            color: #4299e1;
+            text-decoration: none;
+            font-size: 14px;
+            background: white;
+        }
+        .empty { text-align: center; color: #aaa; padding: 40px; }
+    </style>
 </head>
 <body>
-    <h1>💬 Messages du foyer</h1>
-
-    {% for message in messages %}
-    <div class="message {% if message.utilisateur_id == utilisateur_id %}moi{% else %}autre{% endif %}">
-        <div class="pseudo">{{ message.pseudo }}</div>
-        <div>{{ message.contenu }}</div>
-        <div class="date">{{ message.date }}</div>
+    <div class="header">
+        <h1>💬 Messages du foyer</h1>
     </div>
-    {% endfor %}
 
-    <form method="POST" action="/messages/envoyer" class="form-message">
-        <input type="text" name="contenu" placeholder="Écrire un message...">
-        <button class="btn-envoyer" type="submit">Envoyer</button>
-    </form>
+    <div class="messages-container">
+        {% if messages %}
+            {% for message in messages %}
+            <div class="message {% if message.utilisateur_id == utilisateur_id %}moi{% else %}autre{% endif %}">
+                <div class="pseudo">{{ message.pseudo }}</div>
+                <div>{{ message.contenu }}</div>
+                <div class="date">{{ message.date }}</div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                <p>💬 Pas encore de messages !</p>
+                <p style="font-size:14px; margin-top:8px;">Envoyez le premier message a votre famille.</p>
+            </div>
+        {% endif %}
+    </div>
 
-    <a href="/" class="retour">← Retour à l'accueil</a>
-<div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
-<script type="text/javascript">
-function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-        pageLanguage: 'fr',
-        includedLanguages: 'en,es,pt,de,it,fr',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-    }, 'google_translate_element');
-}
-</script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <div class="form-container">
+        <form method="POST" action="/messages/envoyer" class="form-message">
+            <input type="text" name="contenu" placeholder="Ecrire un message..." required>
+            <button class="btn-envoyer" type="submit">📤</button>
+        </form>
+    </div>
+
+    <a href="/" class="retour">← Retour a l accueil</a>
+
+    <div id="google_translate_element" style="position:fixed; bottom:60px; right:10px; z-index:9999;"></div>
+    <script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'fr',
+            includedLanguages: 'en,es,pt,de,it,fr',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
