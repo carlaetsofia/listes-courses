@@ -2,36 +2,57 @@
 <html>
 <head>
 <title>Vide placards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial,sans-serif;background:#f0f4f8;max-width:600px;margin:50px auto;padding:0 20px}
+h1,h2,h3{color:#2d3748}
+textarea{width:100%;padding:10px;font-size:16px;border:none;border-radius:5px;height:120px;box-sizing:border-box}
+.btn{display:block;width:100%;padding:12px;background:#48bb78;color:white;border:none;border-radius:5px;font-size:16px;cursor:pointer;margin-top:10px}
+.btn-blue{background:#4299e1}
+.btn-orange{background:#ed8936}
+.recette{background:white;border-radius:10px;padding:20px;margin-top:20px}
+.etape{margin:8px 0;padding:10px;background:#f0f4f8;border-radius:5px}
+.ing{display:flex;align-items:center;margin:8px 0;padding:8px;background:#f7fafc;border-radius:5px}
+.ing input{margin-right:10px;width:18px;height:18px}
+select{width:100%;padding:10px;margin-top:10px;border:none;border-radius:5px;font-size:16px;background:white}
+.retour{display:block;text-align:center;margin-top:20px;color:#4299e1;text-decoration:none}
+</style>
 </head>
 <body>
 <h1>Vide placards</h1>
+<p style="text-align:center;color:#888">Tapez les ingredients que vous avez !</p>
 <form method="POST">
-<textarea name="ingredients" placeholder="Ex: pates, tomates..." required>{{ ingredients or '' }}</textarea>
-<button type="submit">Trouver une recette</button>
+<textarea name="ingredients" placeholder="Ex: pates, tomates, oeufs..." required>{{ ingredients or '' }}</textarea>
+<button class="btn" type="submit">Trouver une recette</button>
 </form>
 {% if recette_json %}
+<div class="recette">
 <h2>{{ recette_json.nom }}</h2>
-<p>{{ recette_json.description }}</p>
+<p><em>{{ recette_json.description }}</em></p>
+<h3>Ingredients</h3>
 <form method="POST" action="/vide-placards/vers-liste">
 <input type="hidden" name="nom_recette" value="{{ recette_json.nom }}">
 {% for ing in recette_json.ingredients %}
-<label><input type="checkbox" name="ingredients_selectionnes" value="{{ ing }}"> {{ ing }}</label><br>
+<div class="ing"><input type="checkbox" name="ingredients_selectionnes" value="{{ ing }}"><label>{{ ing }}</label></div>
 {% endfor %}
 <select name="type_liste">
 <option value="personnelle">Ma liste personnelle</option>
 <option value="commune">Liste commune</option>
 </select>
-<button type="submit">Ajouter a la liste</button>
+<button class="btn btn-orange" type="submit">Ajouter a la liste</button>
 </form>
+<h3>Etapes</h3>
 {% for etape in recette_json.etapes %}
-<p>{{ loop.index }}. {{ etape }}</p>
+<div class="etape">{{ loop.index }}. {{ etape }}</div>
 {% endfor %}
 <form method="POST" action="/vide-placards/sauvegarder">
 <input type="hidden" name="nom_recette" value="{{ recette_json.nom }}">
 <input type="hidden" name="ingredients_recette" value="{{ recette_json.ingredients | join('|||') }}">
-<button type="submit">Sauvegarder</button>
+<button class="btn btn-blue" type="submit" style="margin-top:15px">Sauvegarder</button>
 </form>
+</div>
 {% endif %}
-<a href="/">Retour</a>
+{% if recette %}<div class="recette"><p>{{ recette }}</p></div>{% endif %}
+<a href="/" class="retour">Retour a l accueil</a>
 </body>
 </html>
