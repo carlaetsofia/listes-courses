@@ -9,6 +9,7 @@ import os
 import random
 import string
 import requests
+import markdown
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 
 app = Flask(__name__)
@@ -640,7 +641,11 @@ def vide_placards():
             result = response.json()
             if "candidates" in result:
                 recette = result["candidates"][0]["content"]["parts"][0]["text"]
-                recette = recette.replace("\n", "<br>")
+                recette = markdown.markdown(recette)
+                recette = recette.replace("**", "<strong>").replace("**", "</strong>")
+                recette = recette.replace("### ", "<h3>").replace("## ", "<h2>")
+                recette = recette.replace("* ", "• ")
+                recette = recette.replace("# ", "<h2>")
             else:
                 recette = f"Réponse API: {str(result)}"
         except Exception as e:
