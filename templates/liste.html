@@ -13,7 +13,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: Arial, sans-serif; background-color: #f0f4f8; min-height: 100vh; padding: 20px; }
         .header {
-            background: linear-gradient(135deg, #48bb78, #38a169);
+    background: {% if type_liste == 'commune' %}linear-gradient(135deg, #4299e1, #3182ce){% else %}linear-gradient(135deg, #48bb78, #38a169){% endif %};
             border-radius: 20px;
             padding: 20px;
             text-align: center;
