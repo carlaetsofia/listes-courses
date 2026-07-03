@@ -1,78 +1,204 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Recette</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f0f4f8; max-width: 500px; margin: 50px auto; }
-        h1 { color: #2d3748; text-align: center; }
-        input[type="text"] { width: 50%; padding: 8px; font-size: 14px; border: none; border-radius: 5px; }
-        input[type="text"].quantite { width: 15%; }
-        .btn-ajouter { padding: 8px 15px; background-color: #48bb78; color: white; border: none; border-radius: 5px; cursor: pointer; }
-        .btn-supprimer { padding: 5px 10px; background-color: #fc8181; color: white; border: none; border-radius: 5px; cursor: pointer; }
-        .btn-panier { padding: 5px 8px; background-color: #48bb78; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 12px; }
-        .btn-panier-commune { background-color: #4299e1; }
-        ul { list-style: none; padding: 0; }
-        li { background: white; padding: 12px 15px; margin: 4px 0; border-radius: 5px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
-        .article-text { flex: 1; }
-        .retour { display: block; text-align: center; margin-top: 20px; color: #4299e1; text-decoration: none; }
-    </style>
+    <title>Recette - MyFamilyList</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/static/manifest.json">
-<meta name="theme-color" content="#48bb78">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="MyFamilyList">
-<link rel="apple-touch-icon" href="/static/icon-192.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-     crossorigin="anonymous"></script>
+    <meta name="theme-color" content="#48bb78">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MyFamilyList">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2336106143367260" crossorigin="anonymous"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: #f0f4f8; min-height: 100vh; padding: 20px; }
+        .header {
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .header h1 { font-size: 22px; }
+        .container { max-width: 500px; margin: 0 auto; }
+        .form-ajout {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .form-row { display: flex; gap: 8px; margin-bottom: 8px; }
+        .form-row input {
+            flex: 1;
+            padding: 10px;
+            font-size: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+        }
+        .form-row input:focus { border-color: #ed8936; }
+        .btn-ajouter {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .ingredient-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin: 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 4px solid #ed8936;
+        }
+        .ing-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ing-nom { flex: 1; font-size: 15px; color: #2d3748; font-weight: bold; }
+        .ing-qte { color: #ed8936; font-weight: bold; margin-right: 4px; }
+        .btn-supprimer {
+            padding: 6px 10px;
+            background: #fff5f5;
+            color: #e53e3e;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .ing-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-panier-perso {
+            flex: 1;
+            padding: 7px;
+            background: #f0fff4;
+            color: #38a169;
+            border: 1px solid #c6f6d5;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .btn-panier-commune {
+            flex: 1;
+            padding: 7px;
+            background: #ebf8ff;
+            color: #3182ce;
+            border: 1px solid #bee3f8;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .modifier-form {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            align-items: center;
+        }
+        .modifier-form input {
+            width: 60px;
+            padding: 6px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .btn-modifier {
+            padding: 6px 12px;
+            background: #f0fff4;
+            color: #38a169;
+            border: 1px solid #c6f6d5;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .empty { text-align: center; color: #aaa; padding: 30px; }
+        .retour { display: block; text-align: center; margin-top: 20px; color: #4299e1; text-decoration: none; font-size: 14px; }
+    </style>
 </head>
 <body>
-    <h1>🍝 {{ recette.nom }}</h1>
+    <div class="header">
+        <h1>🍝 {{ recette.nom }}</h1>
+    </div>
 
-    <form method="POST" action="/recettes/{{ recette.id }}/ajouter_ingredient">
-        <input type="text" name="article" placeholder="Ingrédient...">
-        <input type="text" name="quantite" class="quantite" placeholder="Qté...">
-        <button class="btn-ajouter" type="submit">Ajouter</button>
-    </form>
+    <div class="container">
+        <div class="form-ajout">
+            <form method="POST" action="/recettes/{{ recette.id }}/ajouter_ingredient">
+                <div class="form-row">
+                    <input type="text" name="article" placeholder="Ingredient..." required>
+                    <input type="text" name="quantite" placeholder="Qte" style="max-width:80px;">
+                </div>
+                <button class="btn-ajouter" type="submit">+ Ajouter un ingredient</button>
+            </form>
+        </div>
 
-    <ul>
-        {% for ingredient in ingredients %}
-        <li>
-            <span class="article-text">{{ ingredient.quantite }} x {{ ingredient.article }}</span>
-            <form method="POST" action="/recettes/{{ recette.id }}/modifier_ingredient" style="display:inline;">
-                <input type="hidden" name="ingredient_id" value="{{ ingredient.id }}">
-                <input type="text" name="quantite" value="{{ ingredient.quantite }}" style="width:40px; padding:3px; border:1px solid #ddd; border-radius:3px;">
-                <button type="submit" style="padding:3px 8px; background:#48bb78; color:white; border:none; border-radius:3px; cursor:pointer;">✅</button>
-            </form>
-            <form method="POST" action="/recettes/{{ recette.id }}/ingredient_vers_liste" style="display:inline;">
-                <input type="hidden" name="ingredient_id" value="{{ ingredient.id }}">
-                <input type="hidden" name="type_liste" value="personnelle">
-                <button class="btn-panier" type="submit">🛒 Perso</button>
-            </form>
-            <form method="POST" action="/recettes/{{ recette.id }}/ingredient_vers_liste" style="display:inline;">
-                <input type="hidden" name="ingredient_id" value="{{ ingredient.id }}">
-                <input type="hidden" name="type_liste" value="commune">
-                <button class="btn-panier btn-panier-commune" type="submit">🛒 Commune</button>
-            </form>
-            <form method="POST" action="/recettes/{{ recette.id }}/supprimer_ingredient" style="display:inline;">
-                <input type="hidden" name="ingredient_id" value="{{ ingredient.id }}">
-                <button class="btn-supprimer" type="submit">🗑</button>
-            </form>
-        </li>
-        {% endfor %}
-    </ul>
+        {% if ingredients %}
+            {% for ingredient in ingredients %}
+            <div class="ingredient-card">
+                <div class="ing-top">
+                    <span class="ing-nom">
+                        <span class="ing-qte">{{ ingredient.quantite }}x</span>{{ ingredient.article }}
+                    </span>
+                    <form method="POST" action="/recettes/{{ recette.id }}/supprimer_ingredient" style="display:inline;">
+                        <input type="hidden" name="ingredient_id" value="{{ ingredient.id }}">
+                        <button class="btn-supprimer" type="submit">🗑</button>
+                    </form>
+                </div>
+                <div class="ing-actions">
+                    <form method="POST" action="/recettes/{{ recette.id }}/ingredient_vers_liste" style="flex:1;">
+                        <input type="hidden" name="ingredient_id" value="{{ ingredient.id }}">
+                        <input type="hidden" name="type_liste" value="personnelle">
+                        <button class="btn-panier-perso" type="submit">🛒 Ma liste</button>
+                    </form>
+                    <form method="POST" action="/recettes/{{ recette.id }}/ingredient_vers_liste" style="flex:1;">
+                        <input type="hidden" name="ingredient_id" value="{{ ingredient.id }}">
+                        <input type="hidden" name="type_liste" value="commune">
+                        <button class="btn-panier-commune" type="submit">🛒 Liste commune</button>
+                    </form>
+                </div>
+                <div class="modifier-form">
+                    <form method="POST" action="/recettes/{{ recette.id }}/modifier_ingredient" style="display:flex; gap:6px; align-items:center;">
+                        <input type="hidden" name="ingredient_id" value="{{ ingredient.id }}">
+                        <input type="text" name="quantite" value="{{ ingredient.quantite }}" placeholder="Qte">
+                        <button class="btn-modifier" type="submit">✅ Modifier</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                <p>Pas encore d ingredients !</p>
+                <p style="font-size:14px; margin-top:8px;">Ajoutez des ingredients ci-dessus.</p>
+            </div>
+        {% endif %}
 
-    <a href="/recettes" class="retour">← Retour aux recettes</a>
-<div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
-<script type="text/javascript">
-function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-        pageLanguage: 'fr',
-        includedLanguages: 'en,es,pt,de,it,fr',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-    }, 'google_translate_element');
-}
-</script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+        <a href="/recettes" class="retour">← Retour aux recettes</a>
+    </div>
+
+    <div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
+    <script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'fr',
+            includedLanguages: 'en,es,pt,de,it,fr',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
