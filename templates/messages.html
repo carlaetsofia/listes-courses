@@ -25,40 +25,45 @@
             max-width: 550px;
             width: 100%;
             margin: 0 auto;
-            overflow-y: auto;
         }
+        .message-wrapper { display: flex; flex-direction: column; margin: 8px 0; }
+        .message-wrapper.moi { align-items: flex-end; }
+        .message-wrapper.autre { align-items: flex-start; }
         .message {
             max-width: 80%;
-            margin: 8px 0;
             padding: 10px 14px;
             border-radius: 18px;
             font-size: 15px;
             line-height: 1.4;
         }
-        .message.moi {
+        .moi .message {
             background: linear-gradient(135deg, #48bb78, #38a169);
             color: white;
-            margin-left: auto;
             border-bottom-right-radius: 4px;
         }
-        .message.autre {
+        .autre .message {
             background: white;
             color: #2d3748;
-            margin-right: auto;
             border-bottom-left-radius: 4px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
-        .pseudo {
-            font-size: 11px;
-            font-weight: bold;
-            margin-bottom: 3px;
-        }
+        .pseudo { font-size: 11px; font-weight: bold; margin-bottom: 3px; }
         .moi .pseudo { color: rgba(255,255,255,0.8); }
         .autre .pseudo { color: #f6ad55; }
-        .date {
-            font-size: 10px;
+        .date { font-size: 10px; margin-top: 4px; opacity: 0.7; }
+        .msg-actions {
+            display: flex;
+            gap: 5px;
             margin-top: 4px;
-            opacity: 0.7;
+        }
+        .btn-del-msg {
+            padding: 3px 8px;
+            background: #fff5f5;
+            color: #e53e3e;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
         }
         .form-container {
             background: white;
@@ -108,10 +113,20 @@
     <div class="messages-container">
         {% if messages %}
             {% for message in messages %}
-            <div class="message {% if message.utilisateur_id == utilisateur_id %}moi{% else %}autre{% endif %}">
-                <div class="pseudo">{{ message.pseudo }}</div>
-                <div>{{ message.contenu }}</div>
-                <div class="date">{{ message.date }}</div>
+            <div class="message-wrapper {% if message.utilisateur_id == utilisateur_id %}moi{% else %}autre{% endif %}">
+                <div class="message">
+                    <div class="pseudo">{{ message.pseudo }}</div>
+                    <div>{{ message.contenu }}</div>
+                    <div class="date">{{ message.date }}</div>
+                </div>
+                {% if message.utilisateur_id == utilisateur_id %}
+                <div class="msg-actions">
+                    <form method="POST" action="/messages/supprimer">
+                        <input type="hidden" name="message_id" value="{{ message.id }}">
+                        <button class="btn-del-msg" type="submit">🗑 Supprimer</button>
+                    </form>
+                </div>
+                {% endif %}
             </div>
             {% endfor %}
         {% else %}
@@ -131,7 +146,7 @@
 
     <a href="/" class="retour">← Retour a l accueil</a>
 
-    <div id="google_translate_element" style="position:fixed; bottom:60px; right:10px; z-index:9999;"></div>
+    <div id="google_translate_element" style="position:fixed; top:10px; right:10px; z-index:9999;"></div>
     <script>
     function googleTranslateElementInit() {
         new google.translate.TranslateElement({
