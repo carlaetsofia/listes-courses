@@ -1,46 +1,95 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Mot de passe oublié</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f0f4f8; max-width: 400px; margin: 100px auto; }
-        h1 { color: #2d3748; text-align: center; }
-        input { width: 100%; padding: 10px; margin: 8px 0; font-size: 16px; border: none; border-radius: 5px; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; background-color: #48bb78; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 10px; }
-        .message { color: #48bb78; text-align: center; }
-        .erreur { color: #fc8181; text-align: center; }
-        .lien { text-align: center; margin-top: 15px; }
-        a { color: #48bb78; }
-    </style>
+    <title>Mot de passe oublie - MyFamilyList</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/static/manifest.json">
-<meta name="theme-color" content="#48bb78">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="MyFamilyList">
-<link rel="apple-touch-icon" href="/static/icon-192.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-     crossorigin="anonymous"></script>
+    <meta name="theme-color" content="#48bb78">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MyFamilyList">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2336106143367260" crossorigin="anonymous"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .logo { text-align: center; margin-bottom: 10px; font-size: 50px; }
+        h1 { color: #2d3748; text-align: center; font-size: 22px; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #888; font-size: 14px; margin-bottom: 25px; }
+        .message { background: #f0fff4; color: #38a169; padding: 12px; border-radius: 8px; text-align: center; margin-bottom: 15px; font-size: 14px; border: 1px solid #c6f6d5; }
+        .erreur { background: #fff5f5; color: #e53e3e; padding: 12px; border-radius: 8px; text-align: center; margin-bottom: 15px; font-size: 14px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; color: #4a5568; font-size: 14px; margin-bottom: 5px; font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus { border-color: #48bb78; }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .liens { text-align: center; margin-top: 20px; }
+        .liens a { color: #48bb78; text-decoration: none; font-size: 14px; }
+        .liens a:hover { text-decoration: underline; }
+    </style>
 </head>
 <body>
-    <h1>🔑 Mot de passe oublié</h1>
-    {% if message %}<p class="message">{{ message }}</p>{% endif %}
-    {% if erreur %}<p class="erreur">{{ erreur }}</p>{% endif %}
-    <form method="POST">
-        <input type="email" name="email" placeholder="Votre adresse email">
-        <button type="submit">Envoyer le lien de réinitialisation</button>
-    </form>
-    <div class="lien"><a href="/connexion">← Retour à la connexion</a></div>
-<div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
-<script type="text/javascript">
-function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-        pageLanguage: 'fr',
-        includedLanguages: 'en,es,pt,de,it,fr',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-    }, 'google_translate_element');
-}
-</script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <div class="card">
+        <div class="logo">🔑</div>
+        <h1>Mot de passe oublie</h1>
+        <p class="subtitle">Entrez votre email pour recevoir un lien de reinitialisation</p>
+        {% if message %}<div class="message">{{ message }}</div>{% endif %}
+        {% if erreur %}<div class="erreur">{{ erreur }}</div>{% endif %}
+        <form method="POST">
+            <div class="input-group">
+                <label>Adresse email</label>
+                <input type="email" name="email" placeholder="votre@email.com" required>
+            </div>
+            <button class="btn" type="submit">Envoyer le lien</button>
+        </form>
+        <div class="liens">
+            <a href="/connexion">← Retour a la connexion</a>
+        </div>
+    </div>
+    <div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
+    <script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'fr',
+            includedLanguages: 'en,es,pt,de,it,fr',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
