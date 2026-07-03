@@ -691,6 +691,18 @@ def vide_placards_sauvegarder():
     cur.close()
     conn.close()
     return redirect(f"/recettes/{recette_id}")
+@app.route("/messages/supprimer", methods=["POST"])
+def supprimer_message():
+    if "utilisateur_id" not in session:
+        return redirect("/connexion")
+    message_id = request.form.get("message_id")
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("DELETE FROM messages WHERE id=%s AND utilisateur_id=%s", (message_id, session["utilisateur_id"]))
+    conn.commit()
+    cur.close()
+    conn.close()
+    return redirect("/messages")
 
 if __name__ == "__main__":
     app.run(debug=True)
