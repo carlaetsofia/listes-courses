@@ -44,9 +44,9 @@
         .form-row input { flex: 1; }
         .form-row select { flex: 2; padding: 10px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 14px; }
         .btn-ajouter {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #48bb78, #38a169);
+    width: 100%;
+    padding: 12px;
+    background: {% if type_liste == 'commune' %}linear-gradient(135deg, #4299e1, #3182ce){% else %}linear-gradient(135deg, #48bb78, #38a169){% endif %};
             color: white;
             border: none;
             border-radius: 10px;
