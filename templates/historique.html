@@ -1,41 +1,113 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Historique</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f0f4f8; max-width: 500px; margin: 50px auto; }
-        h1 { color: #2d3748; text-align: center; }
-        ul { list-style: none; padding: 0; }
-        li { background: white; padding: 15px; margin: 4px 0; border-radius: 5px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; }
-        .btn-rajouter { padding: 5px 10px; background-color: #48bb78; color: white; border: none; border-radius: 5px; cursor: pointer; }
-        .categorie-titre { font-weight: bold; font-size: 15px; color: #2d3748; margin: 15px 0 5px; padding: 5px 10px; background: #e2e8f0; border-radius: 5px; }
-        .retour { display: block; text-align: center; margin-top: 20px; color: #4299e1; text-decoration: none; }
-    </style>
+    <title>Historique - MyFamilyList</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/static/manifest.json">
-<meta name="theme-color" content="#48bb78">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="MyFamilyList">
-<link rel="apple-touch-icon" href="/static/icon-192.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-     crossorigin="anonymous"></script>
+    <meta name="theme-color" content="#48bb78">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MyFamilyList">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2336106143367260" crossorigin="anonymous"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: #f0f4f8; min-height: 100vh; padding: 20px; }
+        .header {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .header h1 { font-size: 22px; }
+        .container { max-width: 500px; margin: 0 auto; }
+        .categorie-titre {
+            font-weight: bold;
+            font-size: 14px;
+            color: #4a5568;
+            margin: 15px 0 8px;
+            padding: 8px 12px;
+            background: #e2e8f0;
+            border-radius: 8px;
+        }
+        ul { list-style: none; padding: 0; }
+        li {
+            background: white;
+            padding: 12px 15px;
+            margin: 6px 0;
+            border-radius: 12px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 4px solid #4299e1;
+        }
+        .article-info { flex: 1; color: #2d3748; }
+        .article-qte { color: #4299e1; font-weight: bold; margin-right: 4px; }
+        .btn-rajouter {
+            padding: 8px 14px;
+            background: #ebf8ff;
+            color: #3182ce;
+            border: 1px solid #bee3f8;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .btn-rajouter:hover { background: #4299e1; color: white; }
+        .empty {
+            text-align: center;
+            color: #aaa;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+        }
+        .retour { display: block; text-align: center; margin-top: 20px; color: #4299e1; text-decoration: none; font-size: 14px; }
+    </style>
 </head>
 <body>
-    <h1>📋 Historique des courses</h1>
-    
-    {% if articles %}
-        {% set categories = ['Fruits et légumes', 'Viandes et poissons', 'Produits laitiers', 'Épicerie', 'Boissons', 'Hygiène', 'Autre'] %}
-        {% set emojis = {'Fruits et légumes': '🥦', 'Viandes et poissons': '🥩', 'Produits laitiers': '🥛', 'Épicerie': '🥫', 'Boissons': '🥤', 'Hygiène': '🧴', 'Autre': '📦'} %}
+    <div class="header">
+        <h1>📋 Historique des courses</h1>
+    </div>
 
-        {% for categorie in categories %}
-            {% set articles_categorie = articles | selectattr('categorie', 'equalto', categorie) | list %}
-            {% if articles_categorie %}
-                <div class="categorie-titre">{{ emojis[categorie] }} {{ categorie }}</div>
+    <div class="container">
+        {% if articles %}
+            {% set categories = ['Fruits et legumes', 'Viandes et poissons', 'Produits laitiers', 'Epicerie', 'Boissons', 'Hygiene', 'Autre'] %}
+            {% set emojis = {'Fruits et legumes': '🥦', 'Viandes et poissons': '🥩', 'Produits laitiers': '🥛', 'Epicerie': '🥫', 'Boissons': '🥤', 'Hygiene': '🧴', 'Autre': '📦'} %}
+
+            {% for categorie in categories %}
+                {% set articles_categorie = articles | selectattr('categorie', 'equalto', categorie) | list %}
+                {% if articles_categorie %}
+                    <div class="categorie-titre">{{ emojis[categorie] }} {{ categorie }}</div>
+                    <ul>
+                    {% for article in articles_categorie %}
+                    <li>
+                        <span class="article-info">
+                            <span class="article-qte">{{ article.quantite }}x</span>{{ article.article }}
+                        </span>
+                        <form method="POST" action="/liste/{{ type_liste }}/ajouter">
+                            <input type="hidden" name="article" value="{{ article.article }}">
+                            <input type="hidden" name="quantite" value="{{ article.quantite }}">
+                            <input type="hidden" name="categorie" value="{{ article.categorie }}">
+                            <button class="btn-rajouter" type="submit">+ Rajouter</button>
+                        </form>
+                    </li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endfor %}
+
+            {% set autres = articles | rejectattr('categorie', 'in', ['Fruits et legumes', 'Viandes et poissons', 'Produits laitiers', 'Epicerie', 'Boissons', 'Hygiene', 'Autre']) | list %}
+            {% if autres %}
+                <div class="categorie-titre">📦 Autres</div>
                 <ul>
-                {% for article in articles_categorie %}
+                {% for article in autres %}
                 <li>
-                    <span>{{ article.quantite }} x {{ article.article }}</span>
+                    <span class="article-info">
+                        <span class="article-qte">{{ article.quantite }}x</span>{{ article.article }}
+                    </span>
                     <form method="POST" action="/liste/{{ type_liste }}/ajouter">
                         <input type="hidden" name="article" value="{{ article.article }}">
                         <input type="hidden" name="quantite" value="{{ article.quantite }}">
@@ -46,22 +118,27 @@
                 {% endfor %}
                 </ul>
             {% endif %}
-        {% endfor %}
-    {% else %}
-        <p style="text-align:center; color:#888;">Aucun historique pour le moment.</p>
-    {% endif %}
-    
-    <a href="/liste/{{ type_liste }}" class="retour">← Retour à la liste</a>
-<div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
-<script type="text/javascript">
-function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-        pageLanguage: 'fr',
-        includedLanguages: 'en,es,pt,de,it,fr',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-    }, 'google_translate_element');
-}
-</script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+        {% else %}
+            <div class="empty">
+                <p>📋 Aucun historique pour le moment.</p>
+                <p style="font-size:14px; margin-top:8px;">Videz votre liste pour creer un historique !</p>
+            </div>
+        {% endif %}
+
+        <a href="/liste/{{ type_liste }}" class="retour">← Retour a la liste</a>
+    </div>
+
+    <div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
+    <script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'fr',
+            includedLanguages: 'en,es,pt,de,it,fr',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
