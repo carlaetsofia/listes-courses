@@ -1,61 +1,151 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Mes recettes</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f0f4f8; max-width: 500px; margin: 50px auto; }
-        h1 { color: #2d3748; text-align: center; }
-        input[type="text"] { width: 70%; padding: 10px; font-size: 16px; border: none; border-radius: 5px; }
-        .btn-ajouter { padding: 10px 20px; background-color: #48bb78; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
-        .btn-supprimer { padding: 5px 10px; background-color: #fc8181; color: white; border: none; border-radius: 5px; cursor: pointer; }
-        .btn-voir { padding: 5px 10px; background-color: #4299e1; color: white; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; }
-        ul { list-style: none; padding: 0; }
-        li { background: white; padding: 15px; margin: 8px 0; border-radius: 5px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .retour { display: block; text-align: center; margin-top: 20px; color: #4299e1; text-decoration: none; }
-    </style>
+    <title>Mes recettes - MyFamilyList</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/static/manifest.json">
-<meta name="theme-color" content="#48bb78">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="MyFamilyList">
-<link rel="apple-touch-icon" href="/static/icon-192.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-     crossorigin="anonymous"></script>
+    <meta name="theme-color" content="#48bb78">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MyFamilyList">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2336106143367260" crossorigin="anonymous"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: #f0f4f8; min-height: 100vh; padding: 20px; }
+        .header {
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .header h1 { font-size: 22px; }
+        .form-ajout {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .form-row { display: flex; gap: 8px; }
+        .form-row input {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+        }
+        .form-row input:focus { border-color: #ed8936; }
+        .btn-ajouter {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .liste-container { max-width: 500px; margin: 0 auto; }
+        .recette-card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-left: 5px solid #ed8936;
+        }
+        .recette-nom {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2d3748;
+            flex: 1;
+        }
+        .recette-actions { display: flex; gap: 8px; }
+        .btn-voir {
+            padding: 8px 14px;
+            background: #ebf8ff;
+            color: #3182ce;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .btn-supprimer {
+            padding: 8px 14px;
+            background: #fff5f5;
+            color: #e53e3e;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .empty {
+            text-align: center;
+            color: #aaa;
+            padding: 40px 20px;
+            font-size: 16px;
+        }
+        .retour { display: block; text-align: center; margin-top: 20px; color: #4299e1; text-decoration: none; font-size: 14px; }
+    </style>
 </head>
 <body>
-    <h1>🍽️ Mes recettes</h1>
+    <div class="header">
+        <h1>🍽️ Mes recettes</h1>
+    </div>
 
-    <form method="POST" action="/recettes/ajouter">
-        <input type="text" name="nom" placeholder="Nom de la recette...">
-        <button class="btn-ajouter" type="submit">Ajouter</button>
-    </form>
-
-    <ul>
-        {% for recette in recettes %}
-        <li>
-            <span>🍝 {{ recette.nom }}</span>
-            <div style="display:flex; gap:5px;">
-                <a href="/recettes/{{ recette.id }}" class="btn-voir">👁 Voir</a>
-                <form method="POST" action="/recettes/{{ recette.id }}/supprimer">
-                    <button class="btn-supprimer" type="submit">🗑</button>
-                </form>
+    <div class="form-ajout">
+        <form method="POST" action="/recettes/ajouter">
+            <div class="form-row">
+                <input type="text" name="nom" placeholder="Nom de la recette..." required>
+                <button class="btn-ajouter" type="submit">+ Ajouter</button>
             </div>
-        </li>
-        {% endfor %}
-    </ul>
+        </form>
+    </div>
 
-    <a href="/" class="retour">← Retour à l'accueil</a>
-<div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
-<script type="text/javascript">
-function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-        pageLanguage: 'fr',
-        includedLanguages: 'en,es,pt,de,it,fr',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-    }, 'google_translate_element');
-}
-</script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <div class="liste-container">
+        {% if recettes %}
+            {% for recette in recettes %}
+            <div class="recette-card">
+                <span class="recette-nom">🍝 {{ recette.nom }}</span>
+                <div class="recette-actions">
+                    <a href="/recettes/{{ recette.id }}" class="btn-voir">👁 Voir</a>
+                    <form method="POST" action="/recettes/{{ recette.id }}/supprimer">
+                        <button class="btn-supprimer" type="submit">🗑</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                <p>🍽️ Vous n avez pas encore de recettes !</p>
+                <p style="margin-top:10px; font-size:14px;">Ajoutez votre premiere recette ci-dessus.</p>
+            </div>
+        {% endif %}
+
+        <a href="/" class="retour">← Retour a l accueil</a>
+    </div>
+
+    <div id="google_translate_element" style="position:fixed; bottom:10px; right:10px; z-index:9999;"></div>
+    <script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'fr',
+            includedLanguages: 'en,es,pt,de,it,fr',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
