@@ -704,5 +704,9 @@ def supprimer_message():
     conn.close()
     return redirect("/messages")
 
+@app.route("/conditions")
+def conditions():
+    return render_template("conditions.html")
+
 if __name__ == "__main__":
     app.run(debug=True)
