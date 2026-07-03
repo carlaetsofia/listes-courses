@@ -674,23 +674,6 @@ def vide_placards_vers_liste():
     conn.close()
     return redirect("/liste/" + type_liste)
 
-app.route("/vide-placards/vers-liste", methods=["POST"])
-def vide_placards_vers_liste():
-    if "utilisateur_id" not in session:
-        return redirect("/connexion")
-    ingredients_selectionnes = request.form.getlist("ingredients_selectionnes")
-    type_liste = request.form.get("type_liste")
-    conn = get_db()
-    cur = conn.cursor()
-    for ing in ingredients_selectionnes:
-        cur.execute("INSERT INTO courses (article, quantite, categorie, utilisateur_id, type_liste) VALUES (%s, %s, %s, %s, %s)", (ing, "1", "Autre", session["utilisateur_id"], type_liste))
-    conn.commit()
-    cur.close()
-    conn.close()
-    return redirect("/liste/" + type_liste)
-
-
-
 @app.route("/vide-placards/sauvegarder", methods=["POST"])
 def vide_placards_sauvegarder():
     if "utilisateur_id" not in session:
