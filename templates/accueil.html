@@ -110,6 +110,9 @@
     </div>
     <div class="footer">
         <a href="/deconnexion" class="deconnexion">Se deconnecter</a>
+        {% if pseudo == "Carlita" %}
+        <a href="/admin-dashboard-secret" style="color:#ccc; font-size:11px; display:block; text-align:center; margin-top:5px;">⚙️ Admin</a>
+        {% endif %}
         <a href="/confidentialite" class="confidentialite">Politique de confidentialite</a>
         <a href="/conditions" class="confidentialite">Conditions d utilisation</a>
     </div>
