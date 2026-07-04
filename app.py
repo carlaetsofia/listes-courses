@@ -86,6 +86,13 @@ def init_db():
         quantite TEXT DEFAULT '1',
         categorie TEXT DEFAULT 'Autre'
     )""")
+    cur.execute("""CREATE TABLE IF NOT EXISTS etapes (
+        id SERIAL PRIMARY KEY,
+        recette_id INTEGER,
+        etape TEXT NOT NULL,
+        ordre INTEGER DEFAULT 0
+    )""")
+   
     cur.execute("""CREATE TABLE IF NOT EXISTS planning (
         id SERIAL PRIMARY KEY,
         jour TEXT NOT NULL,
