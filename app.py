@@ -305,9 +305,11 @@ def recette_detail(recette_id):
     recette = cur.fetchone()
     cur.execute("SELECT * FROM ingredients WHERE recette_id=%s", (recette_id,))
     ingredients = cur.fetchall()
+    cur.execute("SELECT * FROM etapes WHERE recette_id=%s ORDER BY ordre ASC", (recette_id,))
+    etapes = cur.fetchall()
     cur.close()
     conn.close()
-    return render_template("recette_detail.html", recette=recette, ingredients=ingredients)
+    return render_template("recette_detail.html", recette=recette, ingredients=ingredients, etapes=etapes)
 
 @app.route("/recettes/<int:recette_id>/ajouter_ingredient", methods=["POST"])
 def ajouter_ingredient(recette_id):
@@ -714,6 +716,35 @@ def supprimer_message():
 @app.route("/conditions")
 def conditions():
     return render_template("conditions.html")
+
+@app.route("/recettes/<int:recette_id>/ajouter_etape", methods=["POST"])
+def ajouter_etape(recette_id):
+    if "utilisateur_id" not in session:
+        return redirect("/connexion")
+    etape = request.form.get("etape")
+    if etape:
+        conn = get_db()
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*) as total FROM etapes WHERE recette_id=%s", (recette_id,))
+        ordre = cur.fetchone()["total"] + 1
+        cur.execute("INSERT INTO etapes (recette_id, etape, ordre) VALUES (%s, %s, %s)", (recette_id, etape, ordre))
+        conn.commit()
+        cur.close()
+        conn.close()
+    return redirect("/recettes/" + str(recette_id))
+
+@app.route("/recettes/<int:recette_id>/supprimer_etape", methods=["POST"])
+def supprimer_etape(recette_id):
+    if "utilisateur_id" not in session:
+        return redirect("/connexion")
+    etape_id = request.form.get("etape_id")
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("DELETE FROM etapes WHERE id=%s", (etape_id,))
+    conn.commit()
+    cur.close()
+    conn.close()
+    return redirect("/recettes/" + str(recette_id))
 
 if __name__ == "__main__":
     app.run(debug=True)

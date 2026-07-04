@@ -9,6 +9,13 @@
     <meta name="apple-mobile-web-app-title" content="MyFamilyList">
     <link rel="apple-touch-icon" href="/static/icon-192.png">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2336106143367260" crossorigin="anonymous"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FX8FQBQ6FP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FX8FQBQ6FP');
+    </script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: Arial, sans-serif; background-color: #f0f4f8; min-height: 100vh; padding: 20px; }
@@ -28,6 +35,14 @@
             padding: 15px;
             margin-bottom: 20px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .section-titre {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
         }
         .form-row { display: flex; gap: 8px; margin-bottom: 8px; }
         .form-row input {
@@ -58,11 +73,32 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
             border-left: 4px solid #ed8936;
         }
-        .ing-top {
+        .etape-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin: 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 4px solid #9f7aea;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
+        .etape-numero {
+            background: #9f7aea;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .etape-texte { flex: 1; color: #2d3748; font-size: 14px; }
+        .ing-top { display: flex; align-items: center; gap: 8px; }
         .ing-nom { flex: 1; font-size: 15px; color: #2d3748; font-weight: bold; }
         .ing-qte { color: #ed8936; font-weight: bold; margin-right: 4px; }
         .btn-supprimer {
@@ -74,12 +110,7 @@
             cursor: pointer;
             font-size: 14px;
         }
-        .ing-actions {
-            display: flex;
-            gap: 6px;
-            margin-top: 8px;
-            flex-wrap: wrap;
-        }
+        .ing-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
         .btn-panier-perso {
             flex: 1;
             padding: 7px;
@@ -90,7 +121,6 @@
             cursor: pointer;
             font-size: 12px;
             font-weight: bold;
-            text-align: center;
         }
         .btn-panier-commune {
             flex: 1;
@@ -102,41 +132,26 @@
             cursor: pointer;
             font-size: 12px;
             font-weight: bold;
-            text-align: center;
         }
-        .modifier-form {
-            display: flex;
-            gap: 6px;
-            margin-top: 8px;
-            align-items: center;
-        }
-        .modifier-form input {
-            width: 60px;
-            padding: 6px;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            font-size: 14px;
-        }
-        .btn-modifier {
-            padding: 6px 12px;
-            background: #f0fff4;
-            color: #38a169;
-            border: 1px solid #c6f6d5;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-        }
-        .empty { text-align: center; color: #aaa; padding: 30px; }
+        .modifier-form { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+        .modifier-form input { width: 60px; padding: 6px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 14px; }
+        .btn-modifier { padding: 6px 12px; background: #f0fff4; color: #38a169; border: 1px solid #c6f6d5; border-radius: 6px; cursor: pointer; font-size: 13px; }
+        .empty { text-align: center; color: #aaa; padding: 20px; }
         .retour { display: block; text-align: center; margin-top: 20px; color: #4299e1; text-decoration: none; font-size: 14px; }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            resize: vertical;
+            height: 80px;
+            font-family: Arial, sans-serif;
+            margin-bottom: 8px;
+        }
+        textarea:focus { border-color: #9f7aea; }
     </style>
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-FX8FQBQ6FP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-  gtag("config", "G-FX8FQBQ6FP");
-</script>
 </head>
 <body>
     <div class="header">
@@ -145,22 +160,22 @@
 
     <div class="container">
         <div class="form-ajout">
+            <p class="section-titre">🥕 Ajouter un ingredient</p>
             <form method="POST" action="/recettes/{{ recette.id }}/ajouter_ingredient">
                 <div class="form-row">
                     <input type="text" name="article" placeholder="Ingredient..." required>
                     <input type="text" name="quantite" placeholder="Qte" style="max-width:80px;">
                 </div>
-                <button class="btn-ajouter" type="submit">+ Ajouter un ingredient</button>
+                <button class="btn-ajouter" type="submit">+ Ajouter</button>
             </form>
         </div>
 
         {% if ingredients %}
+            <p class="section-titre" style="margin-bottom:10px;">🥕 Ingredients</p>
             {% for ingredient in ingredients %}
             <div class="ingredient-card">
                 <div class="ing-top">
-                    <span class="ing-nom">
-                        <span class="ing-qte">{{ ingredient.quantite }}x</span>{{ ingredient.article }}
-                    </span>
+                    <span class="ing-nom"><span class="ing-qte">{{ ingredient.quantite }}x</span>{{ ingredient.article }}</span>
                     <form method="POST" action="/recettes/{{ recette.id }}/supprimer_ingredient" style="display:inline;">
                         <input type="hidden" name="ingredient_id" value="{{ ingredient.id }}">
                         <button class="btn-supprimer" type="submit">🗑</button>
@@ -188,10 +203,31 @@
             </div>
             {% endfor %}
         {% else %}
-            <div class="empty">
-                <p>Pas encore d ingredients !</p>
-                <p style="font-size:14px; margin-top:8px;">Ajoutez des ingredients ci-dessus.</p>
+            <div class="empty"><p>Pas encore d ingredients !</p></div>
+        {% endif %}
+
+        <div class="form-ajout" style="margin-top:20px;">
+            <p class="section-titre">👨‍🍳 Ajouter une etape</p>
+            <form method="POST" action="/recettes/{{ recette.id }}/ajouter_etape">
+                <textarea name="etape" placeholder="Decrivez cette etape de preparation..." required></textarea>
+                <button class="btn-ajouter" style="background:linear-gradient(135deg,#9f7aea,#805ad5);" type="submit">+ Ajouter une etape</button>
+            </form>
+        </div>
+
+        {% if etapes %}
+            <p class="section-titre" style="margin-bottom:10px;">👨‍🍳 Etapes de preparation</p>
+            {% for etape in etapes %}
+            <div class="etape-card">
+                <div class="etape-numero">{{ loop.index }}</div>
+                <span class="etape-texte">{{ etape.etape }}</span>
+                <form method="POST" action="/recettes/{{ recette.id }}/supprimer_etape">
+                    <input type="hidden" name="etape_id" value="{{ etape.id }}">
+                    <button class="btn-supprimer" type="submit">🗑</button>
+                </form>
             </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty"><p>Pas encore d etapes !</p></div>
         {% endif %}
 
         <a href="/recettes" class="retour">← Retour aux recettes</a>
