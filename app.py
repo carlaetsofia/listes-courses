@@ -110,7 +110,17 @@ def init_db():
     conn.commit()
     cur.close()
     conn.close()
-
+@app.route("/health")
+def health():
+    try:
+        conn = get_db()
+        cur = conn.cursor()
+        cur.execute("SELECT 1")
+        cur.close()
+        conn.close()
+        return "ok", 200
+    except Exception:
+        return "db error", 500
 init_db()
 
 @app.route("/")
