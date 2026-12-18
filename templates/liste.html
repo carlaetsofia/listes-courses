@@ -193,6 +193,7 @@
                     </form>
                     <form method="POST" action="/liste/{{ type_liste }}/modifier" id="edit-{{ course.id }}" style="display:none; width:100%; margin-top:8px;">
     <input type="hidden" name="course_id" value="{{ course.id }}">
+    <input type="text" name="article" value="{{ course.article }}" placeholder="Nom" style="width:140px; padding:6px;">
     <input type="text" name="quantite" value="{{ course.quantite }}" placeholder="Quantité" style="width:80px; padding:6px;">
     <select name="categorie" style="padding:6px;">
         {% for cat in categories %}
