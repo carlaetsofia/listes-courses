@@ -240,6 +240,9 @@ def modifier(type_liste):
     conn = get_db()
     cur = conn.cursor()
     cur.execute("UPDATE courses SET quantite=%s, categorie=%s WHERE id=%s", (quantite, categorie, course_id))
+    article = request.form.get("article")
+    if article and article.strip():
+        cur.execute("UPDATE courses SET article=%s WHERE id=%s", (article.strip(), course_id))  
     conn.commit()
     cur.close()
     conn.close()
