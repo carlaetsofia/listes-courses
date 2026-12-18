@@ -191,6 +191,16 @@
                         <input type="hidden" name="categorie" value="{{ course.categorie }}">
                         <button class="btn-modifier" type="button" onclick="toggleEdit({{ course.id }})">✏️</button>
                     </form>
+                    <form method="POST" action="/liste/{{ type_liste }}/modifier" id="edit-{{ course.id }}" style="display:none; width:100%; margin-top:8px;">
+    <input type="hidden" name="course_id" value="{{ course.id }}">
+    <input type="text" name="quantite" value="{{ course.quantite }}" placeholder="Quantité" style="width:80px; padding:6px;">
+    <select name="categorie" style="padding:6px;">
+        {% for cat in categories %}
+        <option value="{{ cat }}" {% if cat == course.categorie %}selected{% endif %}>{{ emojis[cat] }} {{ cat }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" style="padding:6px 12px;">Enregistrer</button>
+</form>
                     <form method="POST" action="/liste/{{ type_liste }}/supprimer" style="display:inline;">
                         <input type="hidden" name="course_id" value="{{ course.id }}">
                         <button class="btn-supprimer" type="submit">🗑</button>
